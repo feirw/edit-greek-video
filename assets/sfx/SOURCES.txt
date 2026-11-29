@@ -1,0 +1,12 @@
+Τα wav με σήμανση placeholder στο placeholders.json είναι συνθετικοί ήχοι, όχι έτοιμα SFX.
+Αντικατάστησέ τα με δωρεάν αρχεία (κράτα το ίδιο όνομα αρχείου):
+- https://pixabay.com/sound-effects/
+- https://mixkit.co/free-sound-effects/
+- https://freesound.org/ (φίλτρο CC0)
+- YouTube Audio Library
+Μην βάλεις μουσική με copyright. Ονόματα: whoosh, pop, ding, error, typing, riser, boom, scratch.
+
+Χρησιμοποιείται: pixabay/simple_whoosh.mp3 — 'Simple Whoosh' (DRAGON-STUDIO), https://pixabay.com/sound-effects/film-special-effects-simple-whoosh-382724/ — Pixabay Content License.
+Χρησιμοποιείται: pixabay/clean_minimal_pop.mp3 — 'Clean Minimal Pop' (DRAGON-STUDIO), https://pixabay.com/sound-effects/clean-minimal-pop-467466/
+Χρησιμοποιείται: pixabay/ding_sfx.mp3 — 'Ding SFX' (DRAGON-STUDIO), https://pixabay.com/sound-effects/technology-ding-sfx-472366/
+Pixabay (Pixabay Content License): click 'Mouse click' (MatthewVakaliuk73627), notification 'New Notification 051' (Universfield), typing 'Keyboard Typing Sound Effect' (DRAGON-STUDIO, κομμένο 1.3s), boing 'Cartoon Spring Boing' (Universfield), success 'success' (Meldix), error 'Error' (u_31vnwfmzt6), shutter 'Camera Shutter' (freesound_community), swoosh 'Swoosh 015' (Universfield).

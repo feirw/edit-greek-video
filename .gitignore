@@ -1,0 +1,33 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.huggingface/
+*.log
+
+# Τοπικά παράγωγα του pipeline
+work/
+output/
+
+# Προσωπικά / μεγάλα media — βάλε τα δικά σου τοπικά
+*.MOV
+*.mov
+*.MP4
+*.mp4
+*.mkv
+*.webm
+*.avi
+input/*
+!input/.gitkeep
+
+# Assets που κατεβαίνουν ή είναι προσωπικά
+assets/fonts/*.ttf
+assets/sfx/*.wav
+assets/images/*
+!assets/images/.gitkeep
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

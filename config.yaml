@@ -1,0 +1,217 @@
+# Όλες οι ρυθμίσεις του pipeline. Άλλαξέ τες και ξανατρέξε, χωρίς να πειράξεις τον κώδικα.
+
+# Βάλε το δικό σου αρχείο εδώ (π.χ. input/my_video.MOV). Το πρωτότυπο δεν τροποποιείται ποτέ.
+# Τα παράγωγα πάνε σε work/ και output/.
+input: input/my_video.MOV
+
+# fun / fast / educational
+vibe: fun
+
+# yes / no / auto (auto = ανίχνευση προσώπου)
+face_on_camera: auto
+
+# Μία πρόταση. Αν μείνει κενό, δεν εμφανίζεται πουθενά στο βίντεο.
+topic: ""
+
+whisper:
+  language: el
+  # large-v3 μόνο με GPU. Χωρίς NVIDIA χρησιμοποιείται το CPU μοντέλο.
+  model_gpu: large-v3
+  model_cpu: medium
+  compute_type_cpu: int8
+  compute_type_gpu: float16
+  beam_size: 5
+  vad_filter: true
+  condition_on_previous_text: false
+  word_timestamps: true
+  # Κάτω από αυτό το probability η λέξη μαρκάρεται με [?] στο αρχείο επιθεώρησης.
+  uncertain_probability: 0.55
+  # Οι αριθμοί γράφονται ως ψηφία (είκοσι πέντε -> 20 5). Το «ένα/μια» μένει λέξη.
+  numbers_as_digits: true
+  vad_min_silence_ms: 500
+
+cuts:
+  enabled: true
+  # Κόβονται σιωπές μεγαλύτερες από αυτό (δευτερόλεπτα).
+  min_silence: 0.45
+  # Πόση σιωπή μένει στην αρχή και στο τέλος κάθε κοψίματος.
+  padding: 0.10
+  # Πιο χαμηλή τιμή = πιο συντηρητικό (κόβει μόνο πιο βαθιά σιωπή).
+  noise_db: -36
+
+audio:
+  highpass_hz: 100
+  # Ελαφρύ denoise. Το nr είναι πόσα dB κόβονται από τον θόρυβο.
+  afftdn_nr: 12
+  loudness_i: -14
+  loudness_tp: -1.5
+  loudness_lra: 11
+
+subtitles:
+  font_file: assets/fonts/NotoSans-ExtraBold.ttf
+  # Το πραγματικό όνομα γραμματοσειράς συμπληρώνεται αυτόματα αφού ελεγχθεί το αρχείο.
+  font_name: "Noto Sans ExtraBold"
+  font_size: 68
+  play_res_x: 1080
+  play_res_y: 1920
+  # Θέση του κέντρου των υποτίτλων, ως ποσοστό από την κορυφή.
+  # Χαμηλότερα από το πρόσωπο, πάνω από τα 380px του TikTok.
+  anchor_y: 0.74
+  max_chars_per_line: 19
+  max_words_per_chunk: 5
+  max_lines: 2
+  min_duration: 0.35
+  # Κενά μικρότερα από αυτό κλείνουν, για να μην αναβοσβήνει ο υπότιτλος.
+  gap_join: 0.08
+  # Παύση μεγαλύτερη από αυτό ξεκινά νέο κομμάτι, αν υπάρχουν ήδη 2+ λέξεις.
+  pause_break: 0.45
+  outline: 7
+  shadow: 2
+  color_primary: "#FFFFFF"
+  color_highlight: "#FF4FA3"
+  color_accent: "#FF4FA3"
+  color_outline: "#000000"
+  pop_scale: 110
+  pop_in_ms: 90
+  pop_out_ms: 110
+  margin_bottom_safe: 380
+  margin_top_safe: 200
+  margin_right_safe: 140
+  # Λέξεις που παίρνουν χρώμα έμφασης όταν δεν είναι η ενεργή λέξη.
+  accent_words:
+    - απίστευτο
+    - απίστευτη
+    - προσοχή
+    - λάθος
+    - τέλειο
+    - τέλεια
+    - φοβερό
+    - μυστικό
+    - δωρεάν
+    - ποτέ
+    - πάντα
+    - σταμάτα
+    - κοίτα
+    - σοβαρά
+    - εύκολα
+    - γρήγορα
+    - πρόβλημα
+    - λύση
+    - κόλπο
+
+trim:
+  # Φράσεις που κόβονται από το βίντεο (όπως είναι στο κείμενο).
+  remove_phrases: []
+  # Κόβει τα «εεε» / «εμ» που βρίσκει το δεύτερο πέρασμα του μοντέλου.
+  remove_fillers: true
+  filler_pad: 0.03
+  # Χειροκίνητα κοψίματα σε δευτερόλεπτα του work/cut.mp4.
+  # Παράδειγμα: [12.5, 14.0, "λάθος επανάληψη"]
+  remove_ranges: []
+
+effects_density: medium # low / medium / high
+
+density_gap:
+  low: 4.0
+  medium: 2.7
+  high: 2.0
+
+zoom:
+  enabled: true
+  # Ζουμ μόνο στα πρώτα δευτερόλεπτα. null = σε όλο το βίντεο.
+  intro_only_seconds: 1.5
+  # Ηρεμία λίγο μέσα στο κάδρο, ώστε το zoom-out να δείχνει ελαφρώς περισσότερο.
+  rest: 1.06
+  punch_in: 1.13
+  punch_out: 1.00
+  attack: 0.25
+  hold: 0.38
+  release: 0.30
+
+sfx:
+  # Ηχητικά μόνο στα πρώτα δευτερόλεπτα. null = σε όλο το βίντεο.
+  intro_only_seconds: null
+  # false = μόνο το whoosh της αρχής + όσα είναι στο "extra" (χωρίς αυτόματα).
+  auto: false
+  # Ελάχιστη απόσταση ανάμεσα σε ηχητικά (δευτερόλεπτα).
+  min_gap: 2.8
+  # Ποιο αρχείο παίζει για κάθε είδος ηχητικού (Pixabay). Ό,τι λείπει πέφτει στο whoosh.
+  # Λίστα = εναλλαγή με τη σειρά.
+  files:
+    whoosh:
+      - assets/sfx/pixabay/swoosh.mp3
+      - assets/sfx/pixabay/click.mp3
+      - assets/sfx/pixabay/simple_whoosh.mp3
+      - assets/sfx/pixabay/notification.mp3
+    pop: assets/sfx/pixabay/clean_minimal_pop.mp3
+    ding: assets/sfx/pixabay/success.mp3
+    error: assets/sfx/pixabay/error.mp3
+    typing: assets/sfx/pixabay/typing.mp3
+    riser: assets/sfx/pixabay/swoosh.mp3
+    boom: assets/sfx/pixabay/boing.mp3
+    scratch: assets/sfx/pixabay/boing.mp3
+  # Pixabay: "Simple Whoosh" (DRAGON-STUDIO), Pixabay Content License.
+  intro_asset: assets/sfx/pixabay/simple_whoosh.mp3
+  intro_volume_db: -12
+  # Επιπλέον ηχητικά στη μέση, δεμένα σε φράση. Μπαίνουν στη λέξη "word" μέσα στη φράση.
+  # Παράδειγμα:
+  # - {phrase: "δώσε like", word: "like", asset: assets/sfx/pixabay/ding_sfx.mp3, volume_db: -15, reason: "Ding στο like"}
+  extra: []
+  volume_db: -17
+  fade_in: 0.015
+  fade_out: 0.05
+  max_comedy: 2
+  dir: assets/sfx
+
+overlays:
+  enabled: true
+  auto: false
+  emoji: false
+  size: 560
+  duration: 1.8
+  pop: 0.28
+  # Εικόνες / screenshots δεμένες σε φράση. Βάλε PNG στο assets/images/.
+  # Παράδειγμα:
+  # - {phrase: "δες το app", word: "app", asset: assets/images/app.png, size: 720, x: 18, y: 150, duration: 2.0, reason: "Screenshot app"}
+  # fit: height + height: 420 = εμφάνιση κατά ύψος (για φαρδιές screenshots).
+  extra: []
+
+extras:
+  # Λεπτή μπάρα προόδου. Κλειστή από προεπιλογή γιατί η κορυφή είναι safe zone του TikTok.
+  progress_bar: false
+  shake: false
+  flash: false
+  glitch: false
+
+music:
+  # Άφησέ το null. Μουσική δεν μπαίνει, εκτός αν δώσεις αρχείο.
+  path: null
+  volume_db: -22
+
+export:
+  width: 1080
+  height: 1920
+  fps: null # null = fps του αρχείου, αλλιώς fallback 30
+  crf: 18
+  preset: medium
+  audio_bitrate: 192k
+  audio_rate: 48000
+  preview_seconds: 15
+  preview_width: 540
+  preview_height: 960
+  preview_crf: 28
+  preview_preset: ultrafast
+
+# Περιοχές που δεν πρέπει να καλυφθούν, σε κανονικοποιημένες συντεταγμένες 0-1.
+# Αν η ανίχνευση προσώπου αποτύχει, χρησιμοποιούνται αυτές.
+safe_regions:
+  face:
+    x: 0.22
+    y: 0.08
+    w: 0.56
+    h: 0.42
+  subtitles:
+    x: 0.06
+    y: 0.55
+    w: 0.88
+    h: 0.22
